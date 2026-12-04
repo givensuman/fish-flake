@@ -1,4 +1,4 @@
-function _fish_flake_status
+function _fish_flake_status --description "Show the status of the current workspace"
     if not test -f flake.nix
         echo (set_color yellow) "no flake.nix in current directory"
         return 2

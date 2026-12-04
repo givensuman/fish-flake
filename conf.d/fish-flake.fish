@@ -1,14 +1,3 @@
-if not type -q nix
-    echo "you're sourcing the plugin for nix flakes"
-    echo "but don't have nix installed"
-else
-    if not type -q nix flake
-        echo "you're sourcing the plugin for nix flakes"
-        echo "but don't have flakes enabled"
-        echo "https://nixos.wiki/wiki/flakes"
-    end
-end
-
 function _fish_flake
     set -l cmd $argv[1]
     set -e argv[1]
@@ -17,7 +6,7 @@ function _fish_flake
         case init
             _fish_flake_init $argv
         case update
-            _fish_flake_update
+            _fish_flake_update $argv
         case status
             _fish_flake_status
         case clean
@@ -27,28 +16,23 @@ function _fish_flake
         case "*"
             echo (set_color red) "unknown command. try one of:"
             echo (set_color red) "init | update | status | clean | list"
+            return 1
     end
 end
 
 alias flake _fish_flake
 
-function _fish_flake_install --on-event fish-flake_install
-end
-
 function _fish_flake_uninstall --on-event fish-flake_uninstall
-    functions --erase _fish_flake
-    functions --erase flake
-    functions --erase _fish_flake_init
-    functions --erase _fish_flake update
-    functions --erase _fish_flake_status
-    functions --erase _fish_flake_clean
-    functions --erase _fish_flake_list
-    set --erase flake_default
-    set --erase flake_default_repository
+    functions --erase \
+        flake \
+        _fish_flake \
+        _fish_flake_init \
+        _fish_flake_update \
+        _fish_flake_status \
+        _fish_flake_clean \
+        _fish_flake_list
 end
 
-function _fish_flake_update --on-event fish-flake_update
-    _fish_flake_uninstall
-    _fish_flake_install
+if status is-interactive; and not command -q nix
+    echo "fish-flake: nix is not installed" >&2
 end
-

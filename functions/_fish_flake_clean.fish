@@ -1,4 +1,4 @@
-function _fish_flake_clean
+function _fish_flake_clean --description "Delete the `.direnv` cache and run `nix-collect-garbage --delete-older-than 7d`"
   if test -d .direnv
     rm -rf .direnv
   end

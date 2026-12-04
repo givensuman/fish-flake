@@ -1,4 +1,4 @@
-function _fish_flake_init
+function _fish_flake_init --argument-names "template" --description "Initialize a flake in the current directory"
     if set -q flake_default
         set -f template $flake_default
     else

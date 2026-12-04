@@ -2,57 +2,45 @@
 
 # fish-flake
 
-A fish plugin for [Nix flake](https://nixos.wiki/wiki/flakes) workflows with optional [direnv]() support.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-flake
 ```
 
-### Usage
+## Usage
 
-`flake init`
+### `flake init`
 
-Initializes a workspace in the current directory
+Initialize a flake in the current directory.
 
-```bash
-flake init github:nixos/templates#python
-flake init # defaults to "$flake_default"
-flake init python # defaults to "$flake_default_repository#python"
+```fish
+flake init                               # uses $flake_default
+flake init python                        # uses "$flake_default_repository#python"
+flake init github:nixos/templates#python # uses this template
 ```
 
-`flake clean`
+### `flake update`
 
-Cleans `direnv` cache and runs `nix-collect-garbage`
+Update the lock file and reload the workspace. Arguments are passed to `nix flake update`.
 
-`flake list`
+### `flake status`
 
-Lists packages used in current workspace
+Show the status of the current workspace.
 
-`flake status`
+### `flake list`
 
-Status information for the current workspace
+List the packages in the default devShell.
 
-`flake update`
+### `flake clean`
 
-Updates the Nix lockfile and reloads the workspace
+Delete the `.direnv` cache and run `nix-collect-garbage --delete-older-than 7d`.
 
-### Environment variables
+### Prompt indicator
 
-| Variable | Description | Default |
-| ------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| flake_default | flake to use if none is specified with `init` | "github:nixos/templates#utils-generic" |
-| flake_default_repository | repository to use if none is specified with `init` | "github:nixos/templates" |
-
-
-Check out [givensuman/nix-templates](https://github.com/givensuman/nix-templates) as an option to consider.
-
-### Additional
-
-You can modify your prompt to indicate whether or not you're in a workspace. Here's what my `config.fish` looks like in conjunction with [jorgebucaran/hydro](https://github.com/jorgebucaran/hydro) and with [Nerd Fonts](https://www.nerdfonts.com/):
+You can show in your prompt whether you are in a workspace. This is an example for [hydro](https://github.com/jorgebucaran/hydro) with [Nerd Fonts](https://www.nerdfonts.com/):
 
 ```fish
 set --local symbol " "
@@ -63,10 +51,19 @@ end
 set --global hydro_symbol_prompt "$symbol"
 ```
 
-### Requirements
+## Configuration
 
-Requires the `nix` command with with `experimental-features = nix-command flakes` set. `direnv` is optional but recommended!
+| Variable | Description | Default |
+| --- | --- | --- |
+| `flake_default` | Template used when `init` has no argument | `github:nixos/templates#utils-generic` |
+| `flake_default_repository` | Repository used when `init` gets only a template name | `github:nixos/templates` |
 
-### License
+See [givensuman/nix-templates](https://github.com/givensuman/nix-templates) for another set of templates.
+
+## Requirements
+
+Requires `nix` with `experimental-features = nix-command flakes`. `direnv` is optional but recommended.
+
+## License
 
 [MIT](./LICENSE)
